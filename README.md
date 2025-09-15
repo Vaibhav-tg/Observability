@@ -2,8 +2,9 @@
 --------------------------------
 A Loki-based logging stack provides a powerful way to collect, store, and visualize logs in real-time. It consists of three main components:
 
-🧩 Components
+🧩 Components for **Loki-based Logging Stack**
 ----------------------------------
+
 
 📥 Promtail (Agent)
 ----------------------------------
@@ -39,19 +40,21 @@ Grafana is an open-source analytics and visualization platform. It lets you coll
 Logs → Promtail (Agent) → Loki (Store & Query) → Grafana (Visualize)
 --------------------------------------------------------------------------
 
+
 ⚡ Hands-On:
 ------------------
+
 
 Install Grafana on Debian(Ubuntu)
 ---------------------------------
 
-Install prerequisites & fetch security key...........
+~Install prerequisites & fetch security key...........
 ------------------------
 sudo apt-get install -y apt-transport-https
 sudo apt-get install -y software-properties-common wget
 sudo wget -q -O /usr/share/keyrings/grafana.key https://apt.grafana.com/gpg.key
 
-Add Grafana repository......
+~Add Grafana repository......
 ---------------------------------------------------
 echo "deb [signed-by=/usr/share/keyrings/grafana.key] https://apt.grafana.com stable main" | sudo tee -a /etc/apt/sources.list.d/grafana.list
 
@@ -69,19 +72,19 @@ sudo systemctl enable grafana-server
 Install Loki and Promtail using Docker
 -----------------------------------------
 
-Download Loki Config
+~Download Loki Config
 --------------------
 wget https://raw.githubusercontent.com/grafana/loki/v2.8.0/cmd/loki/loki-local-config.yaml -O loki-config.yaml
 
-Run Loki Docker container
+~Run Loki Docker container
 -------------------------
 docker run -d --name loki -v $(pwd):/mnt/config -p 3100:3100 grafana/loki:2.8.0 --config.file=/mnt/config/loki-config.yaml
 
-Download Promtail Config
+~Download Promtail Config
 ------------------------
 wget https://raw.githubusercontent.com/grafana/loki/v2.8.0/clients/cmd/promtail/promtail-docker-config.yaml -O promtail-config.yaml
 
-Run Promtail Docker container
+~Run Promtail Docker container
 -----------------------------
 docker run -d --name promtail -v $(pwd):/mnt/config -v /var/log:/var/log --link loki grafana/promtail:2.8.0 --config.file=/mnt/config/promtail-config.yaml
 
